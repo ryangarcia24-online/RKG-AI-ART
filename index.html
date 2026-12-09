@@ -1,501 +1,1034 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG's AI Art — Where Algorithms Dream</title>
+  <meta name="description" content="At RKG AI Art, we believe that algorithms can dream. A sanctuary for the subconscious where lines of code bloom into breathtaking visual poetry." />
+  
+    <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.jpg"
+  />
 
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif), Plus Jakarta Sans (Clean Studio UI), JetBrains Mono (Catalog Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            paper: '#F4F0E8',
+            ink: '#141413',
+            charcoal: '#2A2927',
+            stone: '#E6E1D8',
+            muted: '#6E6A63',
+            terracotta: '#C84B31',
+            ochre: '#B89758',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'gallery': '0 20px 50px -15px rgba(20, 20, 19, 0.08)',
+            'frame': '0 12px 32px -8px rgba(20, 20, 19, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG's AI Art</title>
+  <style>
+    /* Fine Art Gallery Paper Subtle Grain Overlay */
+    body {
+      background-color: #FAF8F5;
+      color: #141413;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,600;1,400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/bento.css" rel="stylesheet" />
-    <link href="css/modal.css" rel="stylesheet" />
-	<link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+    .canvas-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
 
+    /* Editorial Link Underline Animation */
+    .studio-link {
+      position: relative;
+    }
+    .studio-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0%;
+      height: 1px;
+      background-color: #C84B31;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .studio-link:hover::after,
+    .studio-link.active::after {
+      width: 100%;
+    }
 
+    /* Gallery Frame Image Hover Scale */
+    .artwork-card img {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    }
+    .artwork-card:hover img {
+      transform: scale(1.045);
+    }
+
+    /* Smooth Reveal Animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CEC2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B89758;
+    }
+  </style>
 </head>
+<body class="antialiased selection:bg-terracotta selection:text-alabaster">
+  <!-- Subtle Paper Grain Texture -->
+  <div class="canvas-grain" aria-hidden="true"></div>
 
+  <!-- ===================================================================== -->
+  <!-- STUDIO NAVIGATION BAR (PurePath-inspired structured clean header)      -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full bg-alabaster/90 backdrop-blur-md border-b border-stone transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#home" class="group flex items-center gap-3.5 focus:outline-none">
+        <div class="w-10 h-10 rounded-full border border-ink/20 bg-paper flex items-center justify-center relative overflow-hidden transition-transform duration-500 group-hover:rotate-12">
+          <!-- Custom Minimalist Brush & Algorithm Emblem -->
+          <svg class="w-5 h-5 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="9" stroke-dasharray="2 2" class="text-terracotta" />
+            <path d="M7 16C9.5 10.5 14.5 13.5 17 8" stroke-linecap="round" />
+            <circle cx="17" cy="8" r="1.5" fill="#C84B31" stroke="none" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-none">
+            RKG’s AI Art
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-muted mt-1">
+            Digital Atelier &bull; Ryan Garcia
+          </span>
+        </div>
+      </a>
 
-<body>
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-9">
+        <a href="#home" class="studio-link text-sm font-medium text-ink/85 hover:text-ink transition-colors">Home</a>
+        <a href="#gallery" class="studio-link text-sm font-medium text-ink/85 hover:text-ink transition-colors">Gallery</a>
+        <a href="#philosophy" class="studio-link text-sm font-medium text-ink/85 hover:text-ink transition-colors">Manifesto</a>
+        <a href="#contact" class="studio-link text-sm font-medium text-ink/85 hover:text-ink transition-colors">Contact</a>
+      </nav>
 
-  <nav class="navbar navbar-expand-sm fixed-top artistic-nav">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="#Home">
-      <div class="logo-wrapper">
-        <img src="images/logo.jpg" alt="Logo" width="35" height="35" class="rounded-circle shadow-sm" />
+      <!-- Desktop Action CTA -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#gallery" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-alabaster text-xs font-medium tracking-[0.14em] uppercase hover:bg-terracotta transition-colors duration-300 shadow-sm">
+          <span>Explore Archive</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
       </div>
-      <span class="brand-text">RKG's <span class="accent-text">AI Art</span></span>
-    </a>
 
-    <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav ms-auto align-items-center">
-        <li class="nav-item">
-          <a class="nav-link artistic-link" href="#Home">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link artistic-link" href="#Guide">Gallery</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link artistic-link" href="#Contact">Contact</a>
-        </li>
-      </ul>
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-stone text-ink hover:bg-paper transition-colors">
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
-  </div>
-</nav>
 
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-alabaster border-b border-stone px-6 py-6 space-y-4">
+      <div class="flex flex-col space-y-3">
+        <a href="#home" class="mobile-nav-link py-2 text-lg font-serif font-medium text-ink hover:text-terracotta transition-colors">Home</a>
+        <a href="#gallery" class="mobile-nav-link py-2 text-lg font-serif font-medium text-ink hover:text-terracotta transition-colors">Digital Art Gallery</a>
+        <a href="#philosophy" class="mobile-nav-link py-2 text-lg font-serif font-medium text-ink hover:text-terracotta transition-colors">Artistic Manifesto</a>
+        <a href="#contact" class="mobile-nav-link py-2 text-lg font-serif font-medium text-ink hover:text-terracotta transition-colors">Contact & Commissions</a>
+      </div>
+      <div class="pt-3 border-t border-stone">
+        <a href="#gallery" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-alabaster text-xs font-medium tracking-[0.16em] uppercase">
+          <span>Explore the Archive</span>
+        </a>
+      </div>
+    </div>
+  </header>
 
-    <!-- Home -->
+  <main>
+    <!-- =================================================================== -->
+    <!-- EDITORIAL HERO SECTION (Structured Studio Grid + Gallery Showcase)   -->
+    <!-- =================================================================== -->
+    <section id="home" class="relative pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 border-b border-stone overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Top Exhibition Metadata Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-stone/80 text-xs font-mono uppercase tracking-[0.18em] text-muted">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span>Exhibition Vol. IV &mdash; Neural Poetics</span>
+          </div>
+          <div class="hidden sm:block">Curated by Ryan Garcia</div>
+          <div>Generative Fine Art Archive</div>
+        </div>
 
-  <section id="Home" class="text-white py-5 mt-5 text-center">
-    <div class="container">
-        <div class="text-center">
-            <div class="row g-0 align-items-center justify-content-center">
-                <video autoplay muted loop playsinline 
-                       style="width: 1000px; max-width: 90%; height: auto; object-fit: cover; display: block; border-radius: 10px;" 
-                       class="pulse-glow">
-                    <source src="videos/aiart.mp4" type="video/mp4">
-                </video>
+        <!-- Asymmetric 12-Column Studio Hero Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left Column: Typography, Manifesto & CTA (7 cols) -->
+          <div class="lg:col-span-7 space-y-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-paper border border-stone text-xs font-medium text-charcoal">
+              <span class="text-terracotta font-serif italic text-sm">Welcome to</span>
+              <span class="tracking-wide">RKG's AI Art</span>
             </div>
 
-            <h1 class="display-4 fw-bold mt-5">Welcome to <br>RKG's AI Art</h1>
-            
-            <p class="lead mt-3 mx-auto" style="max-width: 800px;">
-                At RKG AI Art, we believe that <span style="color: #ff00dc;">algorithms can dream</span>. 
-                This is a sanctuary for the subconscious, a gallery where lines of code bloom into breathtaking visual poetry. 
-                Prepare to see the world not as it is, but as the machine imagines it.
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] font-normal tracking-tight text-ink leading-[1.03]">
+              Where <span class="italic font-normal text-terracotta">Algorithms</span><br />
+              Learn to <span class="italic font-normal">Dream.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg lg:text-[1.15rem] text-charcoal/85 font-light leading-relaxed max-w-2xl">
+              At <strong class="font-medium text-ink">RKG AI Art</strong>, we believe that algorithms can dream. This is a sanctuary for the subconscious, a gallery where lines of code bloom into breathtaking visual poetry. Prepare to see the world not as it is, but as the machine imagines it.
             </p>
 
-            <div class="mt-4">
-                <a href="https://www.facebook.com/rkgsaiart/" class="btn btn-lg btn-artistic">
-                   EXPLORE THE ARCHIVE
-                </a>
+            <!-- Primary & Secondary Actions -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#gallery" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-ink text-alabaster text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase hover:bg-terracotta transition-all duration-300 shadow-gallery hover:-translate-y-0.5">
+                <span>Explore the Archive</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-ink/25 bg-transparent text-ink text-xs sm:text-sm font-medium tracking-[0.12em] uppercase hover:border-ink hover:bg-paper transition-all duration-300">
+                <span>Commission Inquiry</span>
+              </a>
             </div>
+
+            <!-- Studio Metrics / Curatorial Pillars (Clean PurePath-style structured cards) -->
+            <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-stone">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">16+</p>
+                <p class="text-xs text-muted mt-1">Curated Plates</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">04</p>
+                <p class="text-xs text-muted mt-1">Thematic Series</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">100%</p>
+                <p class="text-xs text-muted mt-1">Latent Imagination</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Framed Featured Masterpiece Showcase (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Decorative Offset Frame Border -->
+              <div class="hidden sm:block absolute -inset-3 rounded-3xl border border-ochre/40 translate-x-2 translate-y-2 pointer-events-none"></div>
+
+              <!-- Museum Matting Card -->
+              <figure class="relative bg-paper p-4 sm:p-6 rounded-3xl border border-stone shadow-gallery">
+                <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-stone/40 group cursor-pointer" onclick="openLightboxById('arc-001')">
+                  <img
+                    src="images/7.jpg"
+                    alt="Chromatic Reverie No. 01 — Abstract fluid colors representing algorithmic dreaming"
+                    onerror="this.src='https://placehold.co/800x1000/E6E1D8/141413?text=Chromatic+Reverie+No.+01'"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                    <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-alabaster bg-ink/70 backdrop-blur-sm px-3.5 py-2 rounded-full">
+                      <span>Inspect Plate</span>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Museum Placard Caption -->
+                <figcaption class="mt-5 pt-4 border-t border-stone flex items-center justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-terracotta block">Featured Plate &bull; ARC // 001</span>
+                    <h2 class="font-serif text-xl font-medium text-ink mt-0.5">Skyward Jeepney</h2>
+                  </div>
+                  <button type="button" onclick="openLightboxById('arc-001')" aria-label="View artwork details" class="w-10 h-10 rounded-full border border-stone bg-alabaster flex items-center justify-center text-ink hover:bg-ink hover:text-alabaster transition-colors shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
-
-
-
-    <!-- AI Prompt Gallery -->
-
-    <section id="Guide" class="text-white py-5 text-center">
-    <div class="container">
-        <h2 class="display-4 fw-bold mb-5">DIGITAL ART GALLERY</h2>
-
-
-                <!--<p class="lead mt-3">Where imagination meets instruction. This gallery is a curated collection of precision-engineered prompts designed to push the boundaries of AI creativity.</p>-->
-
-                
-
-    <div class="row">
-
-    <!------------------------------------>
-
- 
-<div class="bento-grid">
-  <div class="card card-large pulse-glow">
-    <img src="images/1.jpg" alt="Featured Project">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/2.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/3.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-wide pulse-glow">
-    <img src="images/4.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/5.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/6.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/7.jpg" alt="Gallery 3">
-  </div>
-   <div class="card card-tall pulse-glow">
-    <img src="images/8.jpg" alt="Gallery 3">
-  </div>
-
-  <div class="card pulse-glow">
-    <img src="images/9.jpg" alt="Featured Project">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/10.jpg" alt="Gallery 1">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/11.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-wide pulse-glow">
-    <img src="images/12.jpg" alt="Wide View">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/13.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/14.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/15.jpg" alt="Gallery 3">
-  </div>
-
-  <div class="card card-large pulse-glow">
-    <img src="images/16.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/17.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/18.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-wide pulse-glow">
-    <img src="images/19.jpg" alt="Wide View">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/20.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/21.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/22.jpg" alt="Gallery 3">
-  </div>
-
-  <div class="card card-large pulse-glow">
-    <img src="images/23.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/24.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/25.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/26.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/27.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/28.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/29.jpg" alt="Gallery 3">
-  </div>
-
-   <div class="card card-tall pulse-glow">
-    <img src="images/30.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/31.jpg" alt="Gallery 1">
-  </div>
-  <div class="card card-wide pulse-glow">
-    <img src="images/32.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/33.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/34.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/35.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/36.jpg" alt="Gallery 3">
-  </div>
-
-   <div class="card card-large pulse-glow">
-    <img src="images/37.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/38.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/39.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/40.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/41.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/42.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/43.jpg" alt="Gallery 3">
-  </div>
-
-   <div class="card card-large pulse-glow">
-    <img src="images/44.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/45.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/46.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/47.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/48.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/49.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/50.jpg" alt="Gallery 3">
-  </div>
-
-   <div class="card card-tall pulse-glow">
-    <img src="images/51.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/52.jpg" alt="Gallery 1">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/53.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/54.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/55.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/56.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/57.jpg" alt="Gallery 3">
-  </div>
-
-  <div class="card card-tall pulse-glow">
-    <img src="images/58.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/59.jpg" alt="Gallery 1">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/60.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/61.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/62.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/63.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/64.jpg" alt="Gallery 3">
-  </div>
-
- 
-
-</div>
-
-<!------------------------------------>
-
-  <!--Modal Code-->
-   <div id="imageModal" class="modal">
-  <span class="close">&times;</span>
-  <button class="prev">&#10094;</button>
-  <img class="modal-content" id="fullImage">
-  <button class="next">&#10095;</button>
-</div>
-
-     
-
-   
-
+      </div>
     </section>
 
-    <!-- Contact Us -->
+    <!-- =================================================================== -->
+    <!-- DIGITAL ART GALLERY (Filterable Curated Exhibition Grid)            -->
+    <!-- =================================================================== -->
+    <section id="gallery" class="py-20 sm:py-28 border-b border-stone">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <!-- Section Header + Filter Controls -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-stone">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta block mb-3">01 / Permanent Collection</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">
+              Digital Art Gallery
+            </h2>
+            <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+              An evolving collection of machine-imagined worlds, architectural mirages, and organic abstractions. Select any work to inspect in full gallery resolution.
+            </p>
+          </div>
 
+          <!-- Category Filter Pills -->
+          <div role="tablist" aria-label="Filter Artworks by Collection" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-ink text-alabaster">
+              All Works (16)
+            </button>
+            <button type="button" data-filter="surrealism" class="filter-btn px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-paper text-charcoal border border-stone hover:border-ink/40">
+              Surrealism
+            </button>
+            <button type="button" data-filter="cybernetic" class="filter-btn px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-paper text-charcoal border border-stone hover:border-ink/40">
+              Cybernetic Poetry
+            </button>
+            <button type="button" data-filter="organic" class="filter-btn px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-paper text-charcoal border border-stone hover:border-ink/40">
+              Organic Dreams
+            </button>
+            <button type="button" data-filter="architectural" class="filter-btn px-4 py-2.5 rounded-full text-xs font-medium tracking-wider uppercase transition-all bg-paper text-charcoal border border-stone hover:border-ink/40">
+              Architectural
+            </button>
+          </div>
+        </div>
 
+        <!-- Gallery Status Indicator -->
+        <div class="flex items-center justify-between py-5 text-xs font-mono text-muted">
+          <span id="gallery-count-label">Showing 16 curated artworks</span>
+          <span>Click any frame to open Lightbox Viewer</span>
+        </div>
 
-    <section id="Contact" class="text-white py-5">
-
-        <div class="container text-center">
-
-            <!--<div class="hero-image-container text-center">-->
-
-
-
-<div class="row">
-
-   <div class="col-md-6">
-    <h1 class="display-4 fw-bold">Contact Us</h1>
-    <h3 class="text-info">Get in Touch</h3>
-
-    <br>
-
-    <div class="contact-info">
-        <p class="lead mt-3">
-            <strong>Phone</strong><br>
-            <a href="https://wa.me/00971501592590" target="_blank">+971 50 159 2590</a>
-        </p>
-
-        <p class="lead mt-3">
-            <strong>Email</strong><br>
-            <a href="mailto:ryan.garcia24@gmail.com" target="_blank">ryan.garcia24@gmail.com</a>
-        </p>
-
-        <p class="lead mt-3">
-            <strong>Follow Me</strong><br>
-            <a href="https://www.facebook.com/rkgsaiart/" target="_blank" class="me-2">
-                <img src="images/facebook-icon-logo-svgrepo-com.svg" width="50" height="50">
-            </a>
-            
-            <a href="https://linktr.ee/ryangarcia24" target="_blank">
-                <img src="images/linktree-seeklogo.svg" width="80" height="80">
-            </a>
-        </p>
-    </div>
-</div>
-
-
-     <img src="images/logo.jpg" 
-     class="img-fluid float-animation" 
-     style="border: none !important; border-radius: 50%; max-width: 500px;" 
-     alt="Contact Image" />
-
-
-
+        <!-- Masonry / Curated Bento Exhibition Grid -->
+        <div id="art-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+          <!-- Artworks injected dynamically via clean JS data array for Lightbox sync -->
+        </div>
+      </div>
     </section>
 
-    <br><br>
+    <!-- =================================================================== -->
+    <!-- ARTISTIC PHILOSOPHY / STUDIO PROCESS SECTION (PurePath Grid Style)  -->
+    <!-- =================================================================== -->
+    <section id="philosophy" class="py-20 sm:py-28 bg-paper/65 border-b border-stone">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-16">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta block mb-3">02 / Atelier Methodology</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">
+            Where Lines of Code Bloom into Visual Poetry
+          </h2>
+          <p class="text-base text-charcoal/80 mt-4 leading-relaxed">
+            Every piece in the RKG archive emerges from an intimate dialogue between human intuition and neural synthesis—treating prompts not as commands, but as poetic seeds planted in latent space.
+          </p>
+        </div>
 
-    <button id="scrollTopBtn" title="Back Up">↑</button>
+        <!-- 3-Column Structured Studio Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Pillar 1 -->
+          <div class="bg-alabaster p-8 sm:p-9 rounded-3xl border border-stone shadow-sm hover:shadow-gallery transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-paper border border-stone flex items-center justify-center font-mono text-sm text-terracotta mb-6">
+                I.
+              </div>
+              <h3 class="font-serif text-2xl font-medium text-ink mb-3">Poetic Prompting</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Rather than rigid technical parameters, each artwork begins with lyrical fragments, emotional color palettes, and dreamlike metaphors designed to nudge the model beyond literal representation.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-stone/70 font-mono text-[11px] uppercase tracking-widest text-charcoal/60">
+              Semantic Seed &bull; Phase 01
+            </div>
+          </div>
 
-    <!-- Footer -->
+          <!-- Pillar 2 -->
+          <div class="bg-alabaster p-8 sm:p-9 rounded-3xl border border-stone shadow-sm hover:shadow-gallery transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-paper border border-stone flex items-center justify-center font-mono text-sm text-terracotta mb-6">
+                II.
+              </div>
+              <h3 class="font-serif text-2xl font-medium text-ink mb-3">Latent Exploration</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Navigating high-dimensional visual space to uncover serendipitous textures—where classical chiaroscuro lighting collides with futuristic bio-luminescence and surreal geometry.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-stone/70 font-mono text-[11px] uppercase tracking-widest text-charcoal/60">
+              Neural Synthesis &bull; Phase 02
+            </div>
+          </div>
 
-<nav class="navbar navbar-expand-sm navbar-dark artistic-nav">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 RKG's AI Art. All rights reserved.
-         </span>
-     </div>
-</nav>
+          <!-- Pillar 3 -->
+          <div class="bg-alabaster p-8 sm:p-9 rounded-3xl border border-stone shadow-sm hover:shadow-gallery transition-shadow duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-paper border border-stone flex items-center justify-center font-mono text-sm text-terracotta mb-6">
+                III.
+              </div>
+              <h3 class="font-serif text-2xl font-medium text-ink mb-3">Curatorial Refinement</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Out of hundreds of machine hallucinations, only the most resonant compositions are selected, upscaled, color-graded, and cataloged into the permanent digital exhibition.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-stone/70 font-mono text-[11px] uppercase tracking-widest text-charcoal/60">
+              Archival Plate &bull; Phase 03
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- =================================================================== -->
+    <!-- CONTACT & COMMISSION SECTION (Split-Column Studio Architecture)     -->
+    <!-- =================================================================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left Column: Direct Studio Contact Details & Socials (5 cols) -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta block mb-3">03 / Inquiries & Commissions</span>
+              <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink tracking-tight">
+                Contact Us
+              </h2>
+              <p class="text-sm sm:text-base text-muted mt-4 leading-relaxed">
+                Interested in bespoke generative artworks, creative direction, licensing a piece from the archive, or collaborative exhibitions? Reach out directly to the studio.
+              </p>
+            </div>
 
+            <!-- Direct Contact Cards -->
+            <div class="space-y-4">
+              <!-- Phone Card -->
+              <a href="tel:+971501592590" class="group flex items-center justify-between p-5 rounded-2xl bg-paper border border-stone hover:border-ink/40 transition-all">
+                <div class="flex items-center gap-4">
+                  <div class="w-11 h-11 rounded-xl bg-alabaster border border-stone flex items-center justify-center text-terracotta group-hover:bg-terracotta group-hover:text-alabaster transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-muted block">Direct Telephone</span>
+                    <span class="text-base font-medium text-ink group-hover:text-terracotta transition-colors">+971 50 159 2590</span>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 text-muted group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
 
+              <!-- Email Card with Copy Button -->
+              <div class="flex items-center justify-between p-5 rounded-2xl bg-paper border border-stone hover:border-ink/40 transition-all">
+                <a href="mailto:ryan.garcia24@gmail.com" class="group flex items-center gap-4 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-alabaster border border-stone flex items-center justify-center text-terracotta group-hover:bg-terracotta group-hover:text-alabaster transition-colors shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </div>
+                  <div class="truncate">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-muted block">Studio Electronic Mail</span>
+                    <span class="text-base font-medium text-ink group-hover:text-terracotta transition-colors truncate block">ryan.garcia24@gmail.com</span>
+                  </div>
+                </a>
+                <button type="button" id="copy-email-btn" title="Copy email address" class="ml-3 px-3 py-2 rounded-xl bg-alabaster border border-stone text-xs font-mono text-charcoal hover:bg-ink hover:text-alabaster transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+            </div>
 
+            <!-- Follow Me / Social Links -->
+            <div class="pt-4 border-t border-stone">
+              <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted block mb-4">Follow Me &mdash; Digital Channels</span>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://linktr.ee/ryangarcia24" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-ink text-alabaster text-xs font-medium tracking-wider uppercase hover:bg-terracotta transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Linktree / ryangarcia24</span>
+                </a>
+              </div>
+            </div>
+          </div>
 
+          <!-- Right Column: Studio Commission & Inquiry Form (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="bg-paper p-7 sm:p-10 rounded-3xl border border-stone shadow-gallery">
+              <div class="mb-7">
+                <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Send a Curatorial Note</h3>
+                <p class="text-sm text-muted mt-1">Complete the brief below and Ryan will respond within 24–48 hours.</p>
+              </div>
 
+              <form id="commission-form" class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="sender-name" class="block font-mono text-[11px] uppercase tracking-wider text-charcoal mb-2">Your Name *</label>
+                    <input type="text" id="sender-name" name="name" required placeholder="Elena Vance" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-stone text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-terracotta transition-colors" />
+                  </div>
+                  <div>
+                    <label for="sender-email" class="block font-mono text-[11px] uppercase tracking-wider text-charcoal mb-2">Email Address *</label>
+                    <input type="email" id="sender-email" name="email" required placeholder="elena@gallery.art" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-stone text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-terracotta transition-colors" />
+                  </div>
+                </div>
 
+                <div>
+                  <label for="inquiry-type" class="block font-mono text-[11px] uppercase tracking-wider text-charcoal mb-2">Subject of Inquiry</label>
+                  <select id="inquiry-type" name="subject" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-stone text-sm text-ink focus:outline-none focus:border-terracotta transition-colors">
+                    <option value="Bespoke AI Art Commission">Bespoke AI Art Commission</option>
+                    <option value="Print & Licensing Acquisition">Print &amp; Licensing Acquisition</option>
+                    <option value="Exhibition & Creative Collaboration">Exhibition &amp; Creative Collaboration</option>
+                    <option value="General Curatorial Question">General Curatorial Question</option>
+                  </select>
+                </div>
 
+                <div>
+                  <label for="sender-message" class="block font-mono text-[11px] uppercase tracking-wider text-charcoal mb-2">Vision or Message *</label>
+                  <textarea id="sender-message" name="message" rows="4" required placeholder="Describe the atmosphere, visual theme, or project you have in mind..." class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-stone text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-terracotta transition-colors resize-none"></textarea>
+                </div>
 
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <button type="submit" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-ink text-alabaster text-xs font-semibold tracking-[0.16em] uppercase hover:bg-terracotta transition-colors duration-300 cursor-pointer">
+                    <span>Transmit Message</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <span class="text-xs text-muted font-mono">Direct to ryan.garcia24@gmail.com</span>
+                </div>
+              </form>
 
+              <!-- Inline Confirmation Banner (No alert() used) -->
+              <div id="form-feedback" class="hidden mt-6 p-4 rounded-2xl bg-alabaster border border-terracotta/40 text-sm text-ink flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-terracotta text-alabaster flex items-center justify-center text-xs shrink-0 mt-0.5">&#10003;</span>
+                <div>
+                  <p class="font-medium">Your note has been prepared for the studio.</p>
+                  <p class="text-xs text-muted mt-1">Thank you for reaching out to RKG's AI Art. We look forward to exploring visual poetry together.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <!-- ===================================================================== -->
+  <!-- MINIMALIST EDITORIAL FOOTER & BACK-TO-TOP                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-paper border-t border-stone py-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+        <span class="font-serif text-lg font-semibold text-ink">RKG's AI Art</span>
+        <span class="hidden sm:inline text-stone">|</span>
+        <p class="text-xs text-muted">&copy; 2026 RKG's AI Art. All rights reserved.</p>
+      </div>
 
+      <div class="flex items-center gap-6">
+        <a href="#home" class="text-xs font-mono uppercase tracking-widest text-muted hover:text-ink transition-colors">Home</a>
+        <a href="#gallery" class="text-xs font-mono uppercase tracking-widest text-muted hover:text-ink transition-colors">Gallery</a>
+        <a href="https://linktr.ee/ryangarcia24" target="_blank" rel="noopener noreferrer" class="text-xs font-mono uppercase tracking-widest text-muted hover:text-terracotta transition-colors">Linktree</a>
+        <button id="back-to-top" type="button" aria-label="Back to top" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-alabaster border border-stone text-xs font-mono text-ink hover:bg-ink hover:text-alabaster transition-colors">
+          <span>Top</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
 
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN MUSEUM LIGHTBOX MODAL (Keyboard & Touch Navigation)       -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden bg-ink/95 backdrop-blur-lg text-alabaster flex flex-col justify-between p-4 sm:p-8">
+    <!-- Top Bar: Catalog Counter & Close Button -->
+    <div class="flex items-center justify-between max-w-7xl w-full mx-auto">
+      <div class="flex items-center gap-3">
+        <span id="lightbox-catalog" class="font-mono text-xs uppercase tracking-[0.2em] text-ochre">ARC // 001</span>
+        <span class="text-alabaster/30">&bull;</span>
+        <span id="lightbox-category" class="font-mono text-xs uppercase tracking-widest text-alabaster/70">Surrealism</span>
+      </div>
 
+      <button id="lightbox-close" type="button" aria-label="Close Lightbox" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-alabaster/20 bg-alabaster/10 text-xs font-mono uppercase tracking-wider text-alabaster hover:bg-terracotta hover:border-terracotta transition-colors">
+        <span>Close</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
 
+    <!-- Center Stage: Image + Prev/Next Controls -->
+    <div class="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+      <!-- Previous Button -->
+      <button id="lightbox-prev" type="button" aria-label="Previous Artwork" class="absolute left-1 sm:left-4 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-ink/70 border border-alabaster/20 text-alabaster flex items-center justify-center hover:bg-terracotta hover:border-terracotta transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
+      <!-- Artwork Image -->
+      <div class="max-h-[68vh] max-w-4xl flex items-center justify-center px-12 sm:px-16">
+        <img id="lightbox-img" src="" alt="" class="max-h-[66vh] w-auto object-contain rounded-xl shadow-2xl border border-alabaster/10 transition-opacity duration-300" />
+      </div>
 
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
+      <!-- Next Button -->
+      <button id="lightbox-next" type="button" aria-label="Next Artwork" class="absolute right-1 sm:right-4 z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-ink/70 border border-alabaster/20 text-alabaster flex items-center justify-center hover:bg-terracotta hover:border-terracotta transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
 
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            
+    <!-- Bottom Placard: Title, Poetic Note & Index -->
+    <div class="max-w-4xl w-full mx-auto border-t border-alabaster/15 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h3 id="lightbox-title" class="font-serif text-2xl sm:text-3xl font-normal text-alabaster">Artwork Title</h3>
+        <p id="lightbox-desc" class="text-xs sm:text-sm text-alabaster/70 mt-1 max-w-2xl">Poetic description of the algorithmic dream.</p>
+      </div>
+      <div class="font-mono text-xs text-alabaster/60 shrink-0">
+        <span id="lightbox-counter">1 / 16</span>
+      </div>
+    </div>
+  </div>
 
-// Open Modal
-const modal = document.getElementById("imageModal");
-const fullImg = document.getElementById("fullImage");
-const images = Array.from(document.querySelectorAll(".bento-grid img"));
-let currentIndex = 0;
+  <!-- Toast Notification for Clipboard Copy -->
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 hidden px-5 py-3 rounded-full bg-ink text-alabaster text-xs font-mono tracking-wider shadow-xl border border-alabaster/15">
+    Copied ryan.garcia24@gmail.com to clipboard
+  </div>
 
-// Open Modal
-images.forEach((img, index) => {
-  img.addEventListener("click", () => {
-    modal.style.display = "flex";
-    fullImg.src = img.src;
-    currentIndex = index;
-  });
-});
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE GALLERY, FILTERING & LIGHTBOX SCRIPT                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // Curated Exhibition Dataset (16 Generative Art Plates)
+    const ARTWORKS = [
+      {
+        id: 'arc-001',
+        catalog: 'ARC // 001',
+        title: 'Skyward Jeepney',
+        category: 'surrealism',
+        categoryLabel: 'Surrealism',
+        aspect: 'sm:col-span-2 sm:row-span-2',
+        image: 'images/7.jpg',
+        description: 'A vibrantly painted traditional jeepney fitted with feathered and metal wings soars through pastel-lit clouds and sunbeams above floating rocky islands, accompanied by glowing, weightless figures drifting in the sky.'
+      },
+      {
+        id: 'arc-002',
+        catalog: 'ARC // 002',
+        title: 'Radiant Tide Over Mount Fuji',
+        category: 'organic',
+        categoryLabel: 'Organic Dreams',
+        aspect: '',
+        image: 'images/5.jpg',
+        description: 'A vibrant textile-inspired reimagining of The Great Wave off Kanagawa, blending classic indigo ocean swells and boats with swirling, patterned rays of gold, magenta, and purple, golden seated figures, and Mount Fuji resting beneath the crest.'
+      },
+      {
+        id: 'arc-003',
+        catalog: 'ARC // 003',
+        title: 'Ascension of Wishes',
+        category: 'architectural',
+        categoryLabel: 'Architectural',
+        aspect: '',
+        image: 'images/2.jpg',
+        description: 'Hundreds of glowing, calligraphy-adorned sky lanterns rise from a serene, cherry blossom-lined temple courtyard. Trailing ribbons of golden light, the lanterns spiral upward into a swirling cosmic vortex of stars and celestial energy, bridging earthly tradition with the infinite universe.'
+      },
+      {
+        id: 'arc-004',
+        catalog: 'ARC // 004',
+        title: 'Wisteria & Wire',
+        category: 'cybernetic',
+        categoryLabel: 'Cybernetic Poetry',
+        aspect: '',
+        image: 'images/37.jpg',
+        description: 'A weathered, samurai-helmed giant mech kneels in quiet watch over a lone samurai seated at its feet, bound by glowing blue tendrils. Cascading purple wisteria, bioluminescent mushrooms, and a swirling neon-lit sky weave ancient nature, cyberpunk grit, and quiet melancholy into a surreal dreamscape.'
+      },
+      {
+        id: 'arc-005',
+        catalog: 'ARC // 005',
+        title: 'Cosmic Terraces',
+        category: 'organic',
+        categoryLabel: 'Organic Dreams',
+        aspect: '',
+        image: 'images/20.jpg',
+        description: 'Low-poly green elephants walk through flooded rice terraces under a twilight purple sky, while a glowing spiral galaxy shimmers within the waters reflection.'
+      },
+      {
+        id: 'arc-006',
+        catalog: 'ARC // 006',
+        title: 'Dragon King’s Dream: The Underwater Palace',
+        category: 'architectural',
+        categoryLabel: 'Architectural',
+        aspect: 'sm:col-span-2',
+        image: 'images/14.jpg',
+        description: 'A glowing iridescent bubble encases a tranquil underwater world featuring a tiered emerald pagoda surrounded by colorful coral, swimming fish, and a coiled dragon. Korean text reading "용왕의 꿈" ("Dragon King’s Dream") and "류구정" ("Ryugujeong" / Yonggung, the mythical underwater palace) floats across the scene in soft light filtering down from above.'
+      },
+      {
+        id: 'arc-007',
+        catalog: 'ARC // 007',
+        title: 'Guardian of the Ancient Canopy',
+        category: 'surrealism',
+        categoryLabel: 'Surrealism',
+        aspect: '',
+        image: 'images/25.jpg',
+        description: 'A mythical, Barong-inspired mask emerges from the gnarled trunk and sprawling roots of a massive tree, framed by lush tropical foliage, twin volcanic peaks, and concentric rainbow spirals beneath a warm sky.'
+      },
+      {
+        id: 'arc-008',
+        catalog: 'ARC // 008',
+        title: 'Cyber Kitsune of the Glacial Wastes',
+        category: 'cybernetic',
+        categoryLabel: 'Cybernetic Poetry',
+        aspect: '',
+        image: 'images/31.jpg',
+        description: 'A futuristic, nine-tailed fox wearing a sleek metallic mask and glowing eyes stands amidst jagged ice crystals and snowy peaks. Intricate circuit patterns and tiny colorful lights weave through its dark fur and sweeping tails under a starry night sky.'
+      },
+      {
+        id: 'arc-009',
+        catalog: 'ARC // 009',
+        title: 'The Inverted Bell of the Sky',
+        category: 'architectural',
+        categoryLabel: 'Architectural',
+        aspect: '',
+        image: 'images/11.jpg',
+        description: 'A surreal fantasy illustration depicting a tiered East Asian pagoda suspended upside-down above a jagged, cloud-ringed mountain peak. A large bronze bell hangs from the floating structure amid glowing light rays and swirling, ethereal rings in a soft sky.'
+      },
+      {
+        id: 'arc-010',
+        catalog: 'ARC // 010',
+        title: 'Triptych of the Astral Carabao',
+        category: 'organic',
+        categoryLabel: 'Organic Dreams',
+        aspect: '',
+        image: 'images/16.jpg',
+        description: 'A vibrant, psychedelic triptych depicting water buffalo (carabao) bathed in swirling neon hues, melting ribbons of color, and dreamlike clouds beneath a glowing moon. Flowing currents and subtle eye-like motifs weave through the landscape, blending raw strength with surreal, otherworldly motion.'
+      },
+      {
+        id: 'arc-011',
+        catalog: 'ARC // 011',
+        title: 'Gridwalker Drone',
+        category: 'cybernetic',
+        categoryLabel: 'Cybernetic Poetry',
+        aspect: 'sm:col-span-2',
+        image: 'images/28.jpg',
+        description: 'A surreal, retro-futuristic digital artwork set inside a glowing cyan and magenta wireframe tunnel lined with circuit board details. A floating foot wrapped in neon-striped gladiator straps is trailed by mini quadcopters and a sweeping arc of glowing pixel particles.'
+      },
+      {
+        id: 'arc-012',
+        catalog: 'ARC // 012',
+        title: 'Guardian of the Inner Sanctuary',
+        category: 'surrealism',
+        categoryLabel: 'Surrealism',
+        aspect: '',
+        image: 'images/35.jpg',
+        description: 'A surreal fantasy portrait blending a serene woman in a white-and-red kimono with a sacred torii gate and creeping vines. At her center opens a sunlit garden path framed by blue-foliaged trees and small travelers, set against glowing stone lanterns and falling cherry blossoms.'
+      },
+      {
+        id: 'arc-013',
+        catalog: 'ARC // 013',
+        title: 'Clockwork Memory: Spring and Ruin',
+        category: 'surrealism',
+        categoryLabel: 'Surrealism',
+        aspect: '',
+        image: 'images/36.jpg',
+        description: 'A brass-and-gear mechanical spider stands over blueprints on a dimly lit workshop desk, bearing a folding fan that splits a traditional East Asian town between blooming cherry blossoms on the left and quiet decay on the right, anchored at its center by a glowing cyan skull-and-wings emblem.'
+      },
+      {
+        id: 'arc-014',
+        catalog: 'ARC // 014',
+        title: 'Mythic Tide of the Wayang Manta',
+        category: 'organic',
+        categoryLabel: 'Organic Dreams',
+        aspect: '',
+        image: 'images/22.jpg',
+        description: 'A majestic manta ray adorned with intricate golden, red, and blue wayang shadow-puppet motifs glides gracefully above a vibrant coral reef. Beneath sunlit blue waters and swirling calligraphic script, small fish dart around glowing corals in a rich blend of marine fantasy and traditional Southeast Asian artistry.'
+      },
+      {
+        id: 'arc-015',
+        catalog: 'ARC // 015',
+        title: 'Sanctuary in the Beam of Light',
+        category: 'architectural',
+        categoryLabel: 'Architectural',
+        aspect: '',
+        image: 'images/19.jpg',
+        description: 'A floating Southeast Asian-style pavilion glows at the heart of a luminous beam of light rising from a misty mountain valley at sunrise. White birds soar outward into a burst of warm light and floating geometric shards against a soft sky with distant spires on the horizon.'
+      },
+      {
+        id: 'arc-016',
+        catalog: 'ARC // 016',
+        title: 'Clockwork Griffin & The Wired Child',
+        category: 'cybernetic',
+        categoryLabel: 'Cybernetic Poetry',
+        aspect: '',
+        image: 'images/47.jpg',
+        description: 'A surreal steampunk-street-art illustration of a mechanical, wire-tangled child riding a brass-and-gear griffin across a colorful mosaic wasteland. Framed by cosmic clouds, glowing halos, and vibrant graffiti tags, the scene blends retro-futuristic machinery with raw urban energy.'
+      }
+    ];
 
-// Navigation Logic
-const showImage = (index) => {
-  if (index >= images.length) currentIndex = 0;
-  else if (index < 0) currentIndex = images.length - 1;
-  else currentIndex = index;
-  fullImg.src = images[currentIndex].src;
-};
+    let currentFilter = 'all';
+    let filteredArtworks = [...ARTWORKS];
+    let currentLightboxIndex = 0;
 
-document.querySelector(".next").onclick = () => showImage(currentIndex + 1);
-document.querySelector(".prev").onclick = () => showImage(currentIndex - 1);
+    const artGridEl = document.getElementById('art-grid');
+    const galleryCountLabel = document.getElementById('gallery-count-label');
+    const filterButtons = document.querySelectorAll('.filter-btn');
 
-// Close Modal
-document.querySelector(".close").onclick = () => modal.style.display = "none";
-window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
+    // Render Gallery Grid
+    function renderGallery(filter = 'all') {
+      currentFilter = filter;
+      filteredArtworks = filter === 'all'
+        ? [...ARTWORKS]
+        : ARTWORKS.filter(item => item.category === filter);
 
-// Keyboard Support (Arrows and Esc)
-document.addEventListener("keydown", (e) => {
-  if (modal.style.display === "flex") {
-    if (e.key === "ArrowRight") showImage(currentIndex + 1);
-    if (e.key === "ArrowLeft") showImage(currentIndex - 1);
-    if (e.key === "Escape") modal.style.display = "none";
-  }
-});
+      galleryCountLabel.textContent = `Showing ${filteredArtworks.length} curated artwork${filteredArtworks.length === 1 ? '' : 's'}`;
 
-// Ensure this line in your "Open Modal" section looks like this:
-modal.style.display = "flex";
+      artGridEl.innerHTML = filteredArtworks.map((art, index) => {
+        // Apply featured bento spans only when viewing 'all' for balanced layout
+        const spanClasses = filter === 'all' && art.aspect ? art.aspect : '';
+        const aspectRatioClass = (filter === 'all' && art.aspect === 'sm:col-span-2')
+          ? 'aspect-[16/10]'
+          : 'aspect-[4/5]';
 
-// Force hide on load
-document.getElementById("imageModal").style.display = "none";
+        return `
+          <article
+            class="artwork-card group relative rounded-2xl bg-paper border border-stone overflow-hidden shadow-sm hover:shadow-frame transition-all duration-500 cursor-pointer flex flex-col ${spanClasses}"
+            onclick="openLightbox(${index})"
+          >
+            <div class="relative w-full ${aspectRatioClass} overflow-hidden bg-stone/30 flex-1">
+              <img
+                src="${art.image}"
+                alt="${art.title}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/800x1000/E6E1D8/141413?text=${encodeURIComponent(art.title)}'"
+                class="w-full h-full object-cover"
+              />
+              <!-- Subtle Hover Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-5">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full bg-alabaster/90 text-ink font-mono text-[10px] uppercase tracking-widest">
+                    ${art.catalog}
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-alabaster/90 text-ink flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-ochre block mb-1">${art.categoryLabel}</span>
+                  <h3 class="font-serif text-xl sm:text-2xl text-alabaster leading-snug">${art.title}</h3>
+                </div>
+              </div>
+            </div>
 
-    </script>
+            <!-- Clean Museum Card Footer -->
+            <div class="p-4 bg-alabaster border-t border-stone/70 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">${art.catalog} &bull; ${art.categoryLabel}</span>
+                <h3 class="font-serif text-lg font-medium text-ink truncate group-hover:text-terracotta transition-colors">${art.title}</h3>
+              </div>
+              <span class="text-xs font-mono text-muted group-hover:text-ink transition-colors shrink-0">View &rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
+    // Filter Tab Click Handlers
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-ink', 'text-alabaster');
+          b.classList.add('bg-paper', 'text-charcoal', 'border', 'border-stone');
+        });
+        btn.classList.remove('bg-paper', 'text-charcoal', 'border', 'border-stone');
+        btn.classList.add('bg-ink', 'text-alabaster');
 
+        renderGallery(btn.dataset.filter);
+      });
+    });
 
+    // Lightbox Functionality
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxCatalog = document.getElementById('lightbox-catalog');
+    const lightboxCategory = document.getElementById('lightbox-category');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+
+    function updateLightboxContent() {
+      const art = filteredArtworks[currentLightboxIndex];
+      if (!art) return;
+      lightboxImg.style.opacity = '0.4';
+      setTimeout(() => {
+        lightboxImg.src = art.image;
+        lightboxImg.alt = art.title;
+        lightboxTitle.textContent = art.title;
+        lightboxDesc.textContent = art.description;
+        lightboxCatalog.textContent = art.catalog;
+        lightboxCategory.textContent = art.categoryLabel;
+        lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${filteredArtworks.length}`;
+        lightboxImg.style.opacity = '1';
+      }, 120);
+    }
+
+    window.openLightbox = function(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.openLightboxById = function(id) {
+      // Ensure 'all' filter is active or find within current list
+      const idx = filteredArtworks.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        openLightbox(idx);
+      } else {
+        renderGallery('all');
+        const allIdx = ARTWORKS.findIndex(item => item.id === id);
+        openLightbox(allIdx !== -1 ? allIdx : 0);
+      }
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function nextArtwork() {
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredArtworks.length;
+      updateLightboxContent();
+    }
+
+    function prevArtwork() {
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredArtworks.length) % filteredArtworks.length;
+      updateLightboxContent();
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-next').addEventListener('click', nextArtwork);
+    document.getElementById('lightbox-prev').addEventListener('click', prevArtwork);
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    // Keyboard Support for Lightbox
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextArtwork();
+      if (e.key === 'ArrowLeft') prevArtwork();
+    });
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Copy Email to Clipboard (iFrame safe using execCommand fallback)
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const toastEl = document.getElementById('toast-notification');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const emailText = 'ryan.garcia24@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyEmailBtn.textContent = 'Copied!';
+        toastEl.classList.remove('hidden');
+        setTimeout(() => {
+          copyEmailBtn.textContent = 'Copy';
+          toastEl.classList.add('hidden');
+        }, 2500);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Commission Form Submission Handler
+    const commissionForm = document.getElementById('commission-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    commissionForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      commissionForm.reset();
+    });
+
+    // Back to Top Button
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize Gallery on Load
+    renderGallery('all');
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
